@@ -1,4 +1,4 @@
-import { App, PluginSettingTab, type SettingDefinitionItem } from 'obsidian';
+import { type App, PluginSettingTab, type SettingDefinitionItem } from 'obsidian';
 import { IOS_APP_NAMES, iosApp, type OpenWithAppSettings } from './opener';
 import { currentPlatform } from './platform';
 import type OpenWithAppPlugin from './main';
