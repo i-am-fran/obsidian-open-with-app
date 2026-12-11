@@ -48,6 +48,10 @@ Other ways to install:
 
 In **Settings** → **Open With App** you choose the app for the device you're on, and on iOS how to reach it. The documentation explains [what to enter on each device](https://i-am-fran.github.io/obsidian-open-with-app/docs.html#your-app).
 
+## Security
+
+On Mac, Windows and Linux, Open With App opens the other app by starting it as a program, using Node's `child_process`. That's why Obsidian's review flags it as running shell commands. It only ever runs the app you chose in settings, with the current file's path as its argument, and only when you run the command. No shell is involved, so file names can't be read as commands. On iOS it opens apps through their links instead.
+
 ## Support
 
 Found a bug, or tried it on Windows or Linux? [Open an issue](https://github.com/i-am-fran/obsidian-open-with-app/issues). Pull requests are welcome too.
