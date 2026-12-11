@@ -1,6 +1,6 @@
 {
 	"name": "open-with-app",
-	"version": "2026.11.1",
+	"version": "2026.12.1",
 	"description": "Open the current note in any other app with a keyboard shortcut. Works on Mac, Windows, Linux and iOS.",
 	"main": "main.js",
 	"type": "module",

@@ -21,6 +21,10 @@ The **Location** setting doesn't match the Location's name in iA Writer. Check s
 
 Restart Obsidian after changing the app.
 
+**The plugin review says it runs shell commands. Is that safe?**
+
+On Mac, Windows and Linux, Open With App opens the other app by starting it as a program, using Node's `child_process`, which is what the warning refers to. It only ever runs the app you chose in settings, with the current file's path as its argument, and only when you run the command. No shell is involved, so file names can't be read as commands. On iOS it opens apps through their links instead.
+
 ### Feedback and contributing {#feedback}
 
 Open With App is tested on macOS and iOS. If you use it on Windows or Linux, or with an app that needs a custom link, I'd like to hear how it goes. [Open an issue](https://github.com/i-am-fran/obsidian-open-with-app/issues) for bugs and feedback. Pull requests are welcome too.

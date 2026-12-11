@@ -1,9 +1,9 @@
 {
 	"id": "open-with-app",
 	"name": "Open With App",
-	"version": "2026.11.1",
+	"version": "2026.12.1",
 	"minAppVersion": "1.13.0",
-	"description": "Open the current note in any other app with a keyboard shortcut. Works on Mac, Windows, Linux and iOS.",
+	"description": "Open the current note in any other app with a keyboard shortcut.",
 	"author": "Fran",
 	"authorUrl": "https://github.com/i-am-fran",
 	"fundingUrl": "https://www.buymeacoffee.com/iamfran",

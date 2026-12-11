@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.1
+
+- Changed: no change to what the plugin does. The code that opens your app on Mac, Windows and Linux now passes Obsidian's automated plugin review without warnings.
+- Changed: the README and documentation explain why the plugin starts another program, which Obsidian's review flags as running shell commands.
+
 ## 2026.11.1
 
 - Added a ribbon icon for the command. On mobile you can now add it to the quick-access menu under Settings → Appearance → Ribbon menu configuration. On desktop you can hide the icon by right-clicking the ribbon.
