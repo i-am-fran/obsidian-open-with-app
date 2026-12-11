@@ -18,12 +18,12 @@ Choose your app under Settings → Open With App, give the command **Open curren
 
 Each kind of device keeps its own app, so one synced vault works everywhere:
 
-| Device | What you enter | Example |
-|---|---|---|
-| Mac | The app's name | `Typora` |
-| Windows | The full path to the program | `C:\Program Files\Typora\Typora.exe` |
-| Linux | The command | `ghostwriter` |
-| iOS | iA Writer, Textastic, or any app's link | Textastic |
+| Device  | What you enter                          | Example                              |
+| ------- | --------------------------------------- | ------------------------------------ |
+| Mac     | The app's name                          | `Typora`                             |
+| Windows | The full path to the program            | `C:\Program Files\Typora\Typora.exe` |
+| Linux   | The command                             | `ghostwriter`                        |
+| iOS     | iA Writer, Textastic, or any app's link | Textastic                            |
 
 On iOS, Obsidian can only open other apps through their links, so the settings walk you through setting up the app you choose. Android isn't supported.
 

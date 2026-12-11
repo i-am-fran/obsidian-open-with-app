@@ -1,7 +1,7 @@
-import { FileSystemAdapter, Notice, Platform, Plugin } from "obsidian";
-import { DEFAULT_SETTINGS, Launch, OpenWithSettings, appLabel, desktopLaunch, iosUrl } from "./opener";
-import { currentPlatform } from "./platform";
-import { OpenWithSettingTab } from "./settings";
+import { FileSystemAdapter, Notice, Platform, Plugin } from 'obsidian';
+import { DEFAULT_SETTINGS, Launch, OpenWithSettings, appLabel, desktopLaunch, iosUrl } from './opener';
+import { currentPlatform } from './platform';
+import { OpenWithSettingTab } from './settings';
 
 export default class OpenWithApp extends Plugin {
 	settings: OpenWithSettings = { ...DEFAULT_SETTINGS };
@@ -13,13 +13,13 @@ export default class OpenWithApp extends Plugin {
 		// The name is fixed when the plugin loads, so a renamed app shows up after a restart.
 		const name = `Open current file in ${appLabel(currentPlatform(), this.settings)}`;
 		this.addCommand({
-			id: "open-current-file",
+			id: 'open-current-file',
 			name,
 			callback: () => void this.openCurrentFile(),
 		});
 		// A ribbon icon is what lists the action under the mobile ribbon menu configuration
 		// (Settings → Appearance), so it can go in the mobile quick-access menu.
-		this.addRibbonIcon("external-link", name, () => void this.openCurrentFile());
+		this.addRibbonIcon('external-link', name, () => void this.openCurrentFile());
 	}
 
 	async loadSettings() {
@@ -33,17 +33,17 @@ export default class OpenWithApp extends Plugin {
 	private async openCurrentFile() {
 		const file = this.app.workspace.getActiveFile();
 		if (!file) {
-			new Notice("No file is open.");
+			new Notice('No file is open.');
 			return;
 		}
 
 		const platform = currentPlatform();
-		if (platform === "ios") {
+		if (platform === 'ios') {
 			// The iOS adapter has getFullPath too, but FileSystemAdapter is desktop-only, so check for the method.
 			const adapter = this.app.vault.adapter as { getFullPath?: (path: string) => string };
 			const url = iosUrl(this.settings, {
 				path: file.path,
-				fullPath: adapter.getFullPath?.(file.path) ?? "",
+				fullPath: adapter.getFullPath?.(file.path) ?? '',
 				vault: this.app.vault.getName(),
 			});
 			if (!url) {
@@ -55,7 +55,7 @@ export default class OpenWithApp extends Plugin {
 		}
 
 		const adapter = this.app.vault.adapter;
-		if (platform === "other" || !(adapter instanceof FileSystemAdapter)) {
+		if (platform === 'other' || !(adapter instanceof FileSystemAdapter)) {
 			new Notice("This plugin can't open other apps on this device.");
 			return;
 		}
@@ -68,11 +68,11 @@ export default class OpenWithApp extends Plugin {
 
 		const child = await spawnDetached(launch);
 		if (!child) return;
-		child.on("error", (err) => new Notice(`Couldn't open ${appLabel(platform, this.settings)}: ${err.message}`));
-		if (platform === "mac") {
+		child.on('error', (err) => new Notice(`Couldn't open ${appLabel(platform, this.settings)}: ${err.message}`));
+		if (platform === 'mac') {
 			// `open -a` returns straight away, with 1 when macOS can't find an app by that name.
 			// On Windows and Linux the editor itself is the child, so its exit code means nothing here.
-			child.on("exit", (code) => {
+			child.on('exit', (code) => {
 				if (code) new Notice(`Couldn't open ${appLabel(platform, this.settings)}. Check the app name in this plugin's settings.`);
 			});
 		}
@@ -86,6 +86,6 @@ async function spawnDetached(launch: Launch) {
 	if (!Platform.isDesktop) {
 		return null;
 	}
-	const { spawn } = await import("child_process");
-	return spawn(launch.command, launch.args, { detached: true, stdio: "ignore" });
+	const { spawn } = await import('child_process');
+	return spawn(launch.command, launch.args, { detached: true, stdio: 'ignore' });
 }
