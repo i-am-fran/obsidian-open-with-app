@@ -13,7 +13,7 @@ function productionBundle(): string {
 	const dir = mkdtempSync(join(tmpdir(), 'open-with-app-'));
 	const outfile = join(dir, 'main.js');
 	try {
-		execFileSync('node', ['esbuild.config.mjs', 'production'], { stdio: 'ignore', env: { ...process.env, OUTFILE: outfile } });
+		execFileSync('node', ['esbuild.config.mjs', 'production'], { stdio: 'ignore', env: { ...process.env, BUNDLE_TEST_OUTFILE: outfile } });
 		return readFileSync(outfile, 'utf8');
 	} finally {
 		rmSync(dir, { recursive: true, force: true });

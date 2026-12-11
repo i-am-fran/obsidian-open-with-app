@@ -41,7 +41,7 @@ const context = await esbuild.context({
 	sourcemap: prod ? false : 'inline',
 	treeShaking: true,
 	// The bundle test builds elsewhere, so it doesn't replace the main.js you're working with.
-	outfile: process.env.OUTFILE ?? 'main.js',
+	outfile: process.env.BUNDLE_TEST_OUTFILE ?? 'main.js',
 	minify: prod,
 });
 
