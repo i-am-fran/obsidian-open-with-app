@@ -4,7 +4,8 @@
 	"version": "2026.11.1",
 	"minAppVersion": "1.13.0",
 	"description": "Open the current note in any other app with a keyboard shortcut. Works on Mac, Windows, Linux and iOS.",
-	"author": "i-am-fran-dot-com",
+	"author": "Fran",
 	"authorUrl": "https://github.com/i-am-fran",
+	"fundingUrl": "https://www.buymeacoffee.com/iamfran",
 	"isDesktopOnly": false
 }

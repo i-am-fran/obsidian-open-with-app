@@ -1,5 +1,5 @@
 import esbuild from 'esbuild';
-import process from 'process';
+import process from 'node:process';
 import { builtinModules } from 'node:module';
 
 const banner = `/*
@@ -40,7 +40,8 @@ const context = await esbuild.context({
 	logLevel: 'info',
 	sourcemap: prod ? false : 'inline',
 	treeShaking: true,
-	outfile: 'main.js',
+	// The bundle test builds elsewhere, so it doesn't replace the main.js you're working with.
+	outfile: process.env.BUNDLE_TEST_OUTFILE ?? 'main.js',
 	minify: prod,
 });
 

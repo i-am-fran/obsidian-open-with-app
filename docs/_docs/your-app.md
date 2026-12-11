@@ -1,5 +1,5 @@
 ---
-title: Your app
+title: Choose Your App
 slug: your-app
 order: 2
 headings:
@@ -15,7 +15,7 @@ headings:
     label: Other apps on iOS
 ---
 
-Choose your app under Settings → Open With App. Each kind of device keeps its own app, so one synced vault works everywhere, and the page only shows the current device's settings. Nothing is chosen until you set it.
+Choose your app under **Settings** → **Open With App**. Each kind of device keeps its own app, so one synced vault works everywhere, and the page only shows the current device's settings. Nothing is chosen until you set it.
 
 ### Mac {#app-mac}
 
