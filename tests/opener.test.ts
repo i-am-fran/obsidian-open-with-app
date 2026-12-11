@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_SETTINGS, OpenWithSettings, appLabel, desktopLaunch, iosApp, iosUrl } from '../src/opener';
+import { DEFAULT_SETTINGS, appLabel, desktopLaunch, iosApp, iosUrl, type OpenWithAppSettings } from '../src/opener';
 
 const file = (path: string) => ({ path, fullPath: `/var/vault/${path}`, vault: 'My Vault' });
-const settings = (overrides: Partial<OpenWithSettings> = {}): OpenWithSettings => ({ ...DEFAULT_SETTINGS, ...overrides });
+const settings = (overrides: Partial<OpenWithAppSettings> = {}): OpenWithAppSettings => ({ ...DEFAULT_SETTINGS, ...overrides });
 
 describe('desktopLaunch', () => {
 	it('opens the file with `open -a` on Mac', () => {

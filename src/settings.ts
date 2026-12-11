@@ -1,12 +1,13 @@
 import { App, PluginSettingTab, type SettingDefinitionItem } from 'obsidian';
-import { IOS_APP_NAMES, iosApp, type OpenWithSettings } from './opener';
+import { IOS_APP_NAMES, iosApp, type OpenWithAppSettings } from './opener';
 import { currentPlatform } from './platform';
-import type OpenWithApp from './main';
+import type OpenWithAppPlugin from './main';
 
-export class OpenWithSettingTab extends PluginSettingTab {
+/** The settings tab, listing only this device's app. */
+export class OpenWithAppSettingTab extends PluginSettingTab {
 	constructor(
 		app: App,
-		private plugin: OpenWithApp,
+		private plugin: OpenWithAppPlugin,
 	) {
 		super(app, plugin);
 	}
@@ -111,7 +112,7 @@ export class OpenWithSettingTab extends PluginSettingTab {
 	getControlValue(key: string): unknown {
 		// Settings saved before the App choice existed still show the app they use.
 		if (key === 'iosApp') return iosApp(this.plugin.settings);
-		return this.plugin.settings[key as keyof OpenWithSettings];
+		return this.plugin.settings[key as keyof OpenWithAppSettings];
 	}
 
 	async setControlValue(key: string, value: unknown): Promise<void> {

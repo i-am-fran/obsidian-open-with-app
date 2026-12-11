@@ -1,14 +1,15 @@
 import { FileSystemAdapter, Notice, Platform, Plugin } from 'obsidian';
-import { DEFAULT_SETTINGS, Launch, OpenWithSettings, appLabel, desktopLaunch, iosUrl } from './opener';
+import { DEFAULT_SETTINGS, appLabel, desktopLaunch, iosUrl, type Launch, type OpenWithAppSettings } from './opener';
 import { currentPlatform } from './platform';
-import { OpenWithSettingTab } from './settings';
+import { OpenWithAppSettingTab } from './settings';
 
-export default class OpenWithApp extends Plugin {
-	settings: OpenWithSettings = { ...DEFAULT_SETTINGS };
+/** One command that opens the active file in another app. */
+export default class OpenWithAppPlugin extends Plugin {
+	settings: OpenWithAppSettings = { ...DEFAULT_SETTINGS };
 
-	async onload() {
+	async onload(): Promise<void> {
 		await this.loadSettings();
-		this.addSettingTab(new OpenWithSettingTab(this.app, this));
+		this.addSettingTab(new OpenWithAppSettingTab(this.app, this));
 
 		// The name is fixed when the plugin loads, so a renamed app shows up after a restart.
 		const name = `Open current file in ${appLabel(currentPlatform(), this.settings)}`;
@@ -22,15 +23,15 @@ export default class OpenWithApp extends Plugin {
 		this.addRibbonIcon('external-link', name, () => void this.openCurrentFile());
 	}
 
-	async loadSettings() {
-		this.settings = { ...DEFAULT_SETTINGS, ...((await this.loadData()) as Partial<OpenWithSettings> | null) };
+	async loadSettings(): Promise<void> {
+		this.settings = { ...DEFAULT_SETTINGS, ...((await this.loadData()) as Partial<OpenWithAppSettings> | null) };
 	}
 
-	async saveSettings() {
+	async saveSettings(): Promise<void> {
 		await this.saveData(this.settings);
 	}
 
-	private async openCurrentFile() {
+	private async openCurrentFile(): Promise<void> {
 		const file = this.app.workspace.getActiveFile();
 		if (!file) {
 			new Notice('No file is open.');
@@ -82,7 +83,7 @@ export default class OpenWithApp extends Plugin {
 
 // child_process is loaded here rather than imported at the top, because it doesn't exist on iOS.
 // The lint rule wants the desktop check as the function's first statement.
-async function spawnDetached(launch: Launch) {
+async function spawnDetached(launch: Launch): Promise<import('child_process').ChildProcess | null> {
 	if (!Platform.isDesktop) {
 		return null;
 	}
