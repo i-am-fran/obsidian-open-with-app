@@ -1,4 +1,5 @@
 import obsidianmd from 'eslint-plugin-obsidianmd';
+import prettier from 'eslint-config-prettier/flat';
 import globals from 'globals';
 import { globalIgnores, defineConfig } from 'eslint/config';
 
@@ -36,4 +37,6 @@ export default defineConfig(
 		files: ['tests/**'],
 		rules: { 'obsidianmd/no-nodejs-modules': 'off' },
 	},
+	// Last, so Prettier alone decides formatting.
+	prettier,
 );
