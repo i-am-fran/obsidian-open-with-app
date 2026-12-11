@@ -81,12 +81,30 @@ export default class OpenWithAppPlugin extends Plugin {
 	}
 }
 
+/** The parts of Node's ChildProcess this plugin uses. */
+interface DetachedChild {
+	/** Listens for the app failing to start. */
+	on(event: 'error', listener: (err: Error) => void): this;
+	/** Listens for the process ending, with its exit code. */
+	on(event: 'exit', listener: (code: number | null) => void): this;
+	/** Lets Obsidian carry on without waiting for the process. */
+	unref(): void;
+}
+
+/** The part of Node's child_process module this plugin uses. */
+interface ChildProcessModule {
+	/** Starts a program with its arguments, without a shell. */
+	spawn: (command: string, args: string[], options: { detached: boolean; stdio: 'ignore' }) => DetachedChild;
+}
+
 // child_process is loaded here rather than imported at the top, because it doesn't exist on iOS.
+// It's typed with the interfaces above rather than @types/node, which Obsidian's plugin review doesn't install:
+// without them, everything from child_process is `any` there.
 // The lint rule wants the desktop check as the function's first statement.
-async function spawnDetached(launch: Launch): Promise<import('child_process').ChildProcess | null> {
+async function spawnDetached(launch: Launch): Promise<DetachedChild | null> {
 	if (!Platform.isDesktop) {
 		return null;
 	}
-	const { spawn } = await import('child_process');
+	const { spawn } = (await import('child_process')) as ChildProcessModule;
 	return spawn(launch.command, launch.args, { detached: true, stdio: 'ignore' });
 }
